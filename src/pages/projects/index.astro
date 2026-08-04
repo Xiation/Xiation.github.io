@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content'
+
+import PageLayout from '@/layouts/CommonPage.astro'
+import ProjectSection from '@/components/projects/ProjectSection.astro'
+
+const headings = [
+  { depth: 2, slug: 'projects', text: 'Projects' },
+  { depth: 2, slug: 'to-do', text: 'To Do' }
+]
+
+const projectEntries = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const projects = projectEntries.map((entry) => ({
+  name: entry.data.title,
+  description: entry.data.description,
+  slug: entry.id,
+  links: entry.data.links,
+  status: entry.data.status
+}))
+const doneProjects = projects.filter((p) => p.status === 'done')
+const inProgressProjects = projects.filter((p) => p.status === 'in-progress')
+---
+
+<PageLayout title='Projects' {headings}>
+  <h2 id='projects'>Projects</h2>
+  <p>A few things I've built and shipped, plus a few still in the oven:</p>
+  <ProjectSection class='my-2' projects={projects} />
+
+  <h2 id='to-do'>To Do</h2>
+  <p>Status at a glance:</p>
+  <div class='not-prose flex flex-col gap-y-2 rounded-xl border p-3 sm:p-4'>
+    {
+      doneProjects.map((project) => (
+        <label class='flex items-center gap-x-2.5 rounded-md px-1 py-1 opacity-70'>
+          <input type='checkbox' checked disabled class='size-4 accent-foreground' />
+          <span class='text-muted-foreground line-through'>{project.name}</span>
+        </label>
+      ))
+    }
+    <hr class='my-1 border-border' />
+    {
+      inProgressProjects.map((project) => (
+        <label class='flex items-center gap-x-2.5 rounded-md px-1 py-1'>
+          <input type='checkbox' disabled class='size-4 accent-foreground' />
+          <span>{project.name}</span>
+        </label>
+      ))
+    }
+  </div>
+</PageLayout>

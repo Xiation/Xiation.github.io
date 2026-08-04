@@ -1,0 +1,65 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+import Substats from '@/components/about/Substats.astro'
+
+const headings = [
+  { depth: 2, slug: 'social-networks', text: 'Social Networks' },
+  { depth: 2, slug: 'about-blog', text: 'About Blog' }
+]
+---
+
+<PageLayout title='About' {headings}>
+  <p>
+    Final-year Electronics and Instrumentation student at Universitas Gadjah Mada with a strong
+    focus on high-performance software engineering, computer vision, and systems architecture.
+    Proven ability to build scalable backend systems, develop responsive full-stack web
+    applications, and optimize real-time data processing for autonomous platforms.
+  </p>
+  <p>
+    <strong>Backend & Systems Engineering:</strong> Building microservices and RESTful API architectures
+    with Python (FastAPI), Node.js, and Express.js, including optimizing low-latency (TCP) communication
+    protocols for real-time data.
+  </p>
+  <p>
+    <strong>Full-Stack Development:</strong> Proficient in the MEVN (MongoDB, Express.js, Vue.js, Node.js)
+    and React ecosystems, including database schema/ERD design and responsive front-end interfaces.
+  </p>
+  <p>
+    <strong>Computer Vision & AI:</strong> Deploying deep learning models (YOLO, PyTorch) for real-time
+    object detection and semantic segmentation, with image processing (OpenCV) and performance optimization
+    on edge devices (Jetson Orin Nano).
+  </p>
+  <p>
+    <strong>Systems Integration & Tooling:</strong> ROS, Git/GitLab CI/CD, and Linux environments; bridging
+    hardware-software interfaces (Pixhawk 4, Raspberry Pi) with robust software logic.
+  </p>
+  <p>
+    <strong>Software Lifecycle Management:</strong> Applying Agile methodologies to complex R&D projects,
+    collaborating with cross-functional teams to translate technical specifications into efficient,
+    user-friendly software solutions.
+  </p>
+
+  {/* social-networks */}
+  <h2 id='social-networks'>Social Networks</h2>
+  <Substats
+    stats={[
+      {
+        platform: 'GitHub',
+        icon: 'github',
+        link: 'https://github.com/Xiation',
+        text: 'followers',
+        api: 'github/Xiation'
+      }
+    ]}
+  />
+  {/* TODO: add more platforms (LinkedIn, etc) as entries above, or swap Substats for plain links if you don't want the live follower-count API call */}
+
+  {/* about-blog */}
+  <h2 id='about-blog'>About Blog</h2>
+  <p>
+    This site is built with <a href='https://astro.build/' target='_blank'>Astro</a> and the <a
+      href='https://github.com/cworld1/astro-theme-pure'
+      target='_blank'>Astro Theme Pure</a
+    >.
+  </p>
+</PageLayout>

@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content'
+
+import { Button } from 'astro-pure/user'
+import PageLayout from '@/layouts/CommonPage.astro'
+
+export const prerender = true
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects')
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project }
+  }))
+}
+
+const { project } = Astro.props
+const { Content } = await render(project)
+
+const linkLabels: Record<string, string> = {
+  github: 'GitHub',
+  site: 'Visit Site',
+  confidential: 'Visit Site'
+}
+const confidentialMessage =
+  'This project is currently under construction, or its details are confidential for now.'
+---
+
+<PageLayout title={project.data.title}>
+  <p class='text-muted-foreground'>{project.data.description}</p>
+
+  {
+    project.data.techStack.length > 0 && (
+      <div class='not-prose flex flex-wrap gap-2'>
+        {project.data.techStack.map((tech) => (
+          <span class='rounded-full border px-3 py-1 text-xs text-muted-foreground'>{tech}</span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    project.data.links.length > 0 && (
+      <div class='not-prose mt-4 flex flex-wrap gap-3'>
+        {project.data.links.map((link) =>
+          link.type === 'confidential' ? (
+            <Button
+              as='button'
+              type='button'
+              title={linkLabels[link.type] ?? link.type}
+              onclick={`alert(${JSON.stringify(confidentialMessage)})`}
+            />
+          ) : (
+            <Button href={link.href} title={linkLabels[link.type] ?? link.type} target='_blank' />
+          )
+        )}
+      </div>
+    )
+  }
+
+  <Content />
+</PageLayout>

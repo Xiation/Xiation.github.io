@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets'
+
+import { Button, Card, Icon, Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import ProjectCard from '@/components/home/ProjectCard.astro'
+import Section from '@/components/home/Section.astro'
+import SkillLayout from '@/components/home/SkillLayout.astro'
+import config from '@/site-config'
+
+const languages = ['Python', 'JavaScript', 'TypeScript']
+const backend = ['FastAPI', 'Node.js', 'Express.js', 'Laravel']
+const frontend = ['Vue.js', 'React']
+const cvAi = ['YOLO', 'PyTorch', 'OpenCV']
+const systems = ['ROS', 'Git / GitLab CI-CD', 'Linux', 'Jetson Orin Nano', 'Pixhawk 4', 'Raspberry Pi', 'Nginx']
+
+const imagePath = config.logo.src
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
+)
+if (!images[imagePath])
+  throw new Error(
+    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
+  )
+---
+
+<PageLayout meta={{ title: 'Home' }} highlightColor='#659EB9'>
+  <main class='flex w-full flex-col items-center'>
+    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+      <Image
+        src={images[imagePath]()}
+        alt={config.logo.alt || 'Profile'}
+        class='h-28 w-auto rounded-full border p-1'
+        loading='eager'
+        fetchpriority='high'
+      />
+
+      <div class='flex flex-col items-center gap-y-4'>
+        <h1 class='text-3xl font-medium'>{config.author}</h1>
+        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
+          <Label title='Yogyakarta, Indonesia' as='span'>
+            <Icon name='location' class='size-5' slot='icon' />
+          </Label>
+          <Label
+            title='Github Profile'
+            as='a'
+            href='https://github.com/Xiation'
+            target='_blank'
+          >
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
+          <Label
+            title='LinkedIn Profile'
+            as='a'
+            href='https://www.linkedin.com/in/abyanradit'
+            target='_blank'
+          >
+            <svg
+              class='size-5'
+              slot='icon'
+              viewBox='0 0 24 24'
+              fill='currentColor'
+              aria-hidden='true'
+            >
+              <path
+                d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'
+              ></path>
+            </svg>
+          </Label>
+        </div>
+      </div>
+    </section>
+
+    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      <Section title='About'>
+        <p class='text-muted-foreground'>
+          Final-year Electronics and Instrumentation student at Universitas Gadjah Mada with a
+          strong focus on high-performance software engineering, computer vision, and systems
+          architecture. Proven ability to build scalable backend systems, develop responsive
+          full-stack web applications, and optimize real-time data processing for autonomous
+          platforms.
+        </p>
+        <Button title='More about me' class='w-fit self-end' href='/about' variant='ahead' />
+      </Section>
+
+      <Section title='Education'>
+        <Card
+          as='a'
+          heading='Universitas Gadjah Mada'
+          subheading='Electronics and Instrumentation — final-year, focus on Software Engineering, Computer Vision, and Systems Architecture'
+          date='2023 - 2027'
+          href='https://www.ugm.ac.id/'
+        />
+      </Section>
+
+      <Section title='Website List'>
+        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+          <ProjectCard
+            href='/projects/web-gis-rejoagung'
+            heading='Web GIS Desa Rejoagung'
+            subheading='Interactive spatial GIS platform for Rejoagung Village, Banyuwangi — KKN-PPM UGM 2026'
+            imagePath='/src/assets/projects/1.avif'
+          />
+          <ProjectCard
+            href='/projects/warehouse-system'
+            heading='Warehouse Management System'
+            subheading='Full-stack inventory & warehouse tracking system — Bootcamp STECHOQ, Team CIHUY'
+            imagePath='/src/assets/projects/2.avif'
+          />
+          <ProjectCard
+            href='/projects/vision-livestitch'
+            heading='VISION-LIVESTITCH'
+            subheading='Real-time aerial image stitching for drone-to-GCS live orthomosaic transmission'
+            imagePath='/src/assets/projects/3.avif'
+          />
+          <ProjectCard
+            href='/projects'
+            heading='More projects'
+            subheading='Check out more projects'
+            imagePath='/src/assets/projects/4.avif'
+          />
+        </div>
+      </Section>
+
+      <Section title='Skills'>
+        <SkillLayout title='Languages' skills={languages} />
+        <SkillLayout title='Backend' skills={backend} />
+        <SkillLayout title='Frontend' skills={frontend} />
+        <SkillLayout title='Computer Vision & AI' skills={cvAi} />
+        <SkillLayout title='Systems & Tools' skills={systems} />
+      </Section>
+    </div>
+    <div class='not-prose mt-12 inline-block'>
+      <div class='flex flex-row items-center gap-x-3 rounded-full border px-4 py-2 text-sm shadow-sm'>
+        <span class='relative flex items-center justify-center'>
+          <span
+            class='absolute size-2 animate-ping rounded-full border border-green-400 bg-green-400 opacity-75'
+          ></span>
+          <span class='size-2 rounded-full bg-green-400'></span>
+        </span>
+        <p class='font-medium text-muted-foreground'>Loading...</p>
+      </div>
+    </div>
+  </main>
+</PageLayout>
