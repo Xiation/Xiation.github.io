@@ -1,0 +1,135 @@
+---
+import { getCollection, render } from 'astro:content'
+
+import BaseHead from '@/components/BaseHead.astro'
+import config from '@/site-config'
+
+import '@/assets/styles/app.css'
+
+export const prerender = true
+
+const projectEntries = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+)
+const projects = await Promise.all(
+  projectEntries.map(async (entry) => {
+    const { Content } = await render(entry)
+    return { entry, Content }
+  })
+)
+
+const languages = ['Python', 'JavaScript', 'TypeScript']
+const backend = ['FastAPI', 'Node.js', 'Express.js', 'Laravel']
+const frontend = ['Vue.js', 'React']
+const cvAi = ['YOLO', 'PyTorch', 'OpenCV']
+const systems = [
+  'ROS',
+  'Git / GitLab CI-CD',
+  'Linux',
+  'Jetson Orin Nano',
+  'Pixhawk 4',
+  'Raspberry Pi',
+  'Nginx'
+]
+
+const linkLabels: Record<string, string> = {
+  github: 'GitHub',
+  site: 'Visit Site',
+  confidential: 'Visit Site'
+}
+---
+
+<html lang={config.locale.lang}>
+  <head>
+    <BaseHead title='Portfolio' description={config.description} />
+  </head>
+  <body class='bg-background text-foreground'>
+    <main id='portfolio-print-root' class='mx-auto max-w-3xl px-8 py-10'>
+      <button
+        type='button'
+        id='print-now'
+        class='no-print mb-8 rounded-lg border px-4 py-2 text-sm'
+      >
+        Print / Save as PDF
+      </button>
+
+      <h1 class='text-3xl font-medium'>{config.author}</h1>
+      <p class='mt-1 mb-8 text-muted-foreground'>{config.description}</p>
+
+      <section class='mb-8'>
+        <h2 class='mb-2 text-xl font-medium'>About</h2>
+        <p>
+          Final-year Electronics and Instrumentation student at Universitas Gadjah Mada with a
+          strong focus on high-performance software engineering, computer vision, and systems
+          architecture. Proven ability to build scalable backend systems, develop responsive
+          full-stack web applications, and optimize real-time data processing for autonomous
+          platforms.
+        </p>
+      </section>
+
+      <section class='mb-8'>
+        <h2 class='mb-2 text-xl font-medium'>Education</h2>
+        <p>
+          <strong>Universitas Gadjah Mada</strong> — Electronics and Instrumentation, final-year,
+          focus on Software Engineering, Computer Vision, and Systems Architecture (2023 - 2027)
+        </p>
+      </section>
+
+      <section class='mb-8'>
+        <h2 class='mb-2 text-xl font-medium'>Skills</h2>
+        <p><strong>Languages:</strong> {languages.join(', ')}</p>
+        <p><strong>Backend:</strong> {backend.join(', ')}</p>
+        <p><strong>Frontend:</strong> {frontend.join(', ')}</p>
+        <p><strong>Computer Vision &amp; AI:</strong> {cvAi.join(', ')}</p>
+        <p><strong>Systems &amp; Tools:</strong> {systems.join(', ')}</p>
+      </section>
+
+      <section>
+        <h2 class='mb-4 text-xl font-medium'>Projects</h2>
+        {
+          projects.map(({ entry, Content }) => (
+            <article class='project-entry mb-8'>
+              <h3 class='font-medium'>{entry.data.title}</h3>
+              <p class='text-muted-foreground'>{entry.data.description}</p>
+              {entry.data.techStack.length > 0 && (
+                <p class='mt-1'>
+                  <strong>Tech stack:</strong> {entry.data.techStack.join(', ')}
+                </p>
+              )}
+              {entry.data.links.map((link) => (
+                <p class='mt-1'>
+                  <strong>{linkLabels[link.type] ?? link.type}:</strong>{' '}
+                  {link.type === 'confidential'
+                    ? 'Confidential / in progress — no public link yet'
+                    : link.href}
+                </p>
+              ))}
+              <div class='prose mt-3'>
+                <Content />
+              </div>
+            </article>
+          ))
+        }
+      </section>
+    </main>
+
+    <script is:inline>
+      window.addEventListener('load', () => window.print())
+      document.getElementById('print-now')?.addEventListener('click', () => window.print())
+    </script>
+
+    <style>
+      .project-entry {
+        page-break-inside: avoid;
+      }
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        @page {
+          margin: 2cm;
+        }
+      }
+    </style>
+  </body>
+</html>
