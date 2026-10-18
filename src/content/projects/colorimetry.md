@@ -19,7 +19,7 @@ links:
   - type: github
     href: https://github.com/jakditstudio/coloGAMA.git
 status: done
-order: 4
+order: 3
 ---
 
 **coloGAMA** is an image processing system designed for RGB color-based chemical identification.

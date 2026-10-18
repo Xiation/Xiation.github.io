@@ -19,12 +19,14 @@ const projects = await Promise.all(
 )
 
 const languages = ['Python', 'JavaScript', 'TypeScript']
-const backend = ['FastAPI', 'Node.js', 'Express.js', 'Laravel']
+const backend = ['FastAPI', 'Node.js', 'Express.js']
 const frontend = ['Vue.js', 'React']
 const cvAi = ['YOLO', 'PyTorch', 'OpenCV']
 const systems = [
   'ROS',
   'Git / GitLab CI-CD',
+  'Docker',
+  'AWS (learning)',
   'Linux',
   'Jetson Orin Nano',
   'Pixhawk 4',
@@ -34,8 +36,7 @@ const systems = [
 
 const linkLabels: Record<string, string> = {
   github: 'GitHub',
-  site: 'Visit Site',
-  confidential: 'Visit Site'
+  site: 'Visit Site'
 }
 ---
 
@@ -96,14 +97,13 @@ const linkLabels: Record<string, string> = {
                   <strong>Tech stack:</strong> {entry.data.techStack.join(', ')}
                 </p>
               )}
-              {entry.data.links.map((link) => (
-                <p class='mt-1'>
-                  <strong>{linkLabels[link.type] ?? link.type}:</strong>{' '}
-                  {link.type === 'confidential'
-                    ? 'Confidential / in progress — no public link yet'
-                    : link.href}
-                </p>
-              ))}
+              {entry.data.links
+                .filter((link) => link.type !== 'confidential')
+                .map((link) => (
+                  <p class='mt-1'>
+                    <strong>{linkLabels[link.type] ?? link.type}:</strong> {link.href}
+                  </p>
+                ))}
               <div class='prose mt-3'>
                 <Content />
               </div>

@@ -6,7 +6,7 @@ import ProjectSection from '@/components/projects/ProjectSection.astro'
 
 const headings = [
   { depth: 2, slug: 'projects', text: 'Projects' },
-  { depth: 2, slug: 'to-do', text: 'To Do' }
+  { depth: 2, slug: 'status', text: 'Status' }
 ]
 
 const projectEntries = (await getCollection('projects')).sort(
@@ -28,7 +28,7 @@ const inProgressProjects = projects.filter((p) => p.status === 'in-progress')
   <p>A few things I've built and shipped, plus a few still in the oven:</p>
   <ProjectSection class='my-2' projects={projects} />
 
-  <h2 id='to-do'>To Do</h2>
+  <h2 id='status'>Status</h2>
   <p>Status at a glance:</p>
   <div class='not-prose flex flex-col gap-y-2 rounded-xl border p-3 sm:p-4'>
     {

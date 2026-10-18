@@ -1,14 +1,8 @@
 ---
 import PageLayout from '@/layouts/CommonPage.astro'
-import Substats from '@/components/about/Substats.astro'
-
-const headings = [
-  { depth: 2, slug: 'social-networks', text: 'Social Networks' },
-  { depth: 2, slug: 'about-blog', text: 'About Blog' }
-]
 ---
 
-<PageLayout title='About' {headings}>
+<PageLayout title='About'>
   <p>
     Final-year Electronics and Instrumentation student at Universitas Gadjah Mada with a strong
     focus on high-performance software engineering, computer vision, and systems architecture.
@@ -16,13 +10,16 @@ const headings = [
     applications, and optimize real-time data processing for autonomous platforms.
   </p>
   <p>
-    <strong>Backend & Systems Engineering:</strong> Building microservices and RESTful API architectures
-    with Python (FastAPI), Node.js, and Express.js, including optimizing low-latency (TCP) communication
-    protocols for real-time data.
+    <strong>Backend & Systems Engineering:</strong> Built a modular monolith service for real-time
+    data acquisition on a drone base station, and RESTful APIs with Python (FastAPI), Node.js, and
+    Express.js. Optimizing low-latency TCP communication for real-time data streaming and
+    transmission. The same fundamentals (concurrency, protocol design, failure handling) carry over
+    to any backend system.
   </p>
   <p>
-    <strong>Full-Stack Development:</strong> Proficient in the MEVN (MongoDB, Express.js, Vue.js, Node.js)
-    and React ecosystems, including database schema/ERD design and responsive front-end interfaces.
+    <strong>Full-Stack Development:</strong> Built end-to-end applications with Vue.js, React,
+    Node.js, Express.js, and PostgreSQL, including responsive user interfaces and database
+    schema/ERD design.
   </p>
   <p>
     <strong>Computer Vision & AI:</strong> Deploying deep learning models (YOLO, PyTorch) for real-time
@@ -37,29 +34,5 @@ const headings = [
     <strong>Software Lifecycle Management:</strong> Applying Agile methodologies to complex R&D projects,
     collaborating with cross-functional teams to translate technical specifications into efficient,
     user-friendly software solutions.
-  </p>
-
-  {/* social-networks */}
-  <h2 id='social-networks'>Social Networks</h2>
-  <Substats
-    stats={[
-      {
-        platform: 'GitHub',
-        icon: 'github',
-        link: 'https://github.com/Xiation',
-        text: 'followers',
-        api: 'github/Xiation'
-      }
-    ]}
-  />
-  {/* TODO: add more platforms (LinkedIn, etc) as entries above, or swap Substats for plain links if you don't want the live follower-count API call */}
-
-  {/* about-blog */}
-  <h2 id='about-blog'>About Blog</h2>
-  <p>
-    This site is built with <a href='https://astro.build/' target='_blank'>Astro</a> and the <a
-      href='https://github.com/cworld1/astro-theme-pure'
-      target='_blank'>Astro Theme Pure</a
-    >.
   </p>
 </PageLayout>

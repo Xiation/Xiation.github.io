@@ -15,7 +15,7 @@ techStack:
 links:
   - type: github
     href: https://github.com/BIMA-TAIL-SITTER/VISION-LIVESTITCH.git
-order: 3
+order: 1
 ---
 
 ## Key Features & Architecture

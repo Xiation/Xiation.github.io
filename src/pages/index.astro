@@ -3,16 +3,25 @@ import { Image } from 'astro:assets'
 
 import { Button, Card, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import ExperienceList from '@/components/home/ExperienceList.astro'
 import ProjectCard from '@/components/home/ProjectCard.astro'
 import Section from '@/components/home/Section.astro'
 import SkillLayout from '@/components/home/SkillLayout.astro'
+import experience from '../data/experience.json'
 import config from '@/site-config'
 
+const email = 'abyanradits.rkpash@gmail.com'
+const github = 'https://github.com/Xiation'
+const linkedin = 'https://www.linkedin.com/in/abyanradit'
+const cv = 'https://drive.google.com/file/d/1lsXXbC7bXt8vcLy1RVBuVBvei2Gug5rH/view?usp=sharing'
+const portfolioSlides =
+  'https://drive.google.com/file/d/1FzQxsO03Xu3WCH5QxowxLBXezxtI0hjm/view?usp=sharing'
+
 const languages = ['Python', 'JavaScript', 'TypeScript']
-const backend = ['FastAPI', 'Node.js', 'Express.js', 'Laravel']
+const backend = ['FastAPI', 'Node.js', 'Express.js']
 const frontend = ['Vue.js', 'React']
 const cvAi = ['YOLO', 'PyTorch', 'OpenCV']
-const systems = ['ROS', 'Git / GitLab CI-CD', 'Linux', 'Jetson Orin Nano', 'Pixhawk 4', 'Raspberry Pi', 'Nginx']
+const systems = ['ROS', 'Git / GitLab CI-CD', 'Docker', 'AWS (learning)', 'Linux', 'Jetson Orin Nano', 'Pixhawk 4', 'Raspberry Pi', 'Nginx']
 
 const imagePath = config.logo.src
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -37,6 +46,7 @@ if (!images[imagePath])
 
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-medium'>{config.author}</h1>
+        <p class='max-w-xl text-center text-lg text-muted-foreground'>{config.description}</p>
         <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
           <Label title='Yogyakarta, Indonesia' as='span'>
             <Icon name='location' class='size-5' slot='icon' />
@@ -44,7 +54,7 @@ if (!images[imagePath])
           <Label
             title='Github Profile'
             as='a'
-            href='https://github.com/Xiation'
+            href={github}
             target='_blank'
           >
             <Icon name='github' class='size-5' slot='icon' />
@@ -52,7 +62,7 @@ if (!images[imagePath])
           <Label
             title='LinkedIn Profile'
             as='a'
-            href='https://www.linkedin.com/in/abyanradit'
+            href={linkedin}
             target='_blank'
           >
             <svg
@@ -67,10 +77,13 @@ if (!images[imagePath])
               ></path>
             </svg>
           </Label>
+          <Label title='Email' as='a' href={`mailto:${email}`}>
+            <Icon name='email' class='size-5' slot='icon' />
+          </Label>
           <Label
             title='Download Portfolio'
             as='a'
-            href='/portfolio-print'
+            href={portfolioSlides}
             target='_blank'
           >
             <Icon name='package' class='size-5' slot='icon' />
@@ -95,26 +108,14 @@ if (!images[imagePath])
         <Card
           as='a'
           heading='Universitas Gadjah Mada'
-          subheading='Electronics and Instrumentation — final-year, focus on Software Engineering, Computer Vision, and Systems Architecture'
+          subheading='Electronics and Instrumentation, final-year, focus on Software Engineering, Computer Vision, and Systems Architecture'
           date='2023 - 2027'
           href='https://www.ugm.ac.id/'
         />
       </Section>
 
-      <Section title='Website List'>
+      <Section title='Projects'>
         <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <ProjectCard
-            href='/projects/web-gis-rejoagung'
-            heading='Web GIS Desa Rejoagung'
-            subheading='Interactive spatial GIS platform for Rejoagung Village, Banyuwangi — KKN-PPM UGM 2026'
-            imagePath='/src/assets/projects/1.avif'
-          />
-          <ProjectCard
-            href='/projects/warehouse-system'
-            heading='Warehouse Management System'
-            subheading='Full-stack inventory & warehouse tracking system — Bootcamp STECHOQ, Team CIHUY'
-            imagePath='/src/assets/projects/2.avif'
-          />
           <ProjectCard
             href='/projects/vision-livestitch'
             heading='VISION-LIVESTITCH'
@@ -122,12 +123,28 @@ if (!images[imagePath])
             imagePath='/src/assets/projects/3.avif'
           />
           <ProjectCard
+            href='/projects/warehouse-system'
+            heading='Warehouse Management System'
+            subheading='Full-stack inventory & warehouse tracking system, Bootcamp STECHOQ, Team CIHUY'
+            imagePath='/src/assets/projects/2.avif'
+          />
+          <ProjectCard
+            href='/projects/colorimetry'
+            heading='coloGAMA'
+            subheading='Raspberry Pi colorimetry system with automated PDF reports, Chemistry Department, UGM'
+            imagePath='/src/assets/projects/5.webp'
+          />
+          <ProjectCard
             href='/projects'
             heading='More projects'
-            subheading='Check out more projects'
+            subheading='Web GIS, Swarm UAV, Tail-Sitter GCS, and more'
             imagePath='/src/assets/projects/4.avif'
           />
         </div>
+      </Section>
+
+      <Section title='Experience'>
+        <ExperienceList entries={experience} />
       </Section>
 
       <Section title='Skills'>
@@ -137,17 +154,17 @@ if (!images[imagePath])
         <SkillLayout title='Computer Vision & AI' skills={cvAi} />
         <SkillLayout title='Systems & Tools' skills={systems} />
       </Section>
-    </div>
-    <div class='not-prose mt-12 inline-block'>
-      <div class='flex flex-row items-center gap-x-3 rounded-full border px-4 py-2 text-sm shadow-sm'>
-        <span class='relative flex items-center justify-center'>
-          <span
-            class='absolute size-2 animate-ping rounded-full border border-green-400 bg-green-400 opacity-75'
-          ></span>
-          <span class='size-2 rounded-full bg-green-400'></span>
-        </span>
-        <p class='font-medium text-muted-foreground'>Loading...</p>
-      </div>
+
+      <Section title='Contact' id='contact'>
+        <p class='text-muted-foreground'>The best way to reach me is email.</p>
+        <p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+        <div class='flex flex-wrap gap-3'>
+          <Button title='Download CV' href={cv} target='_blank' />
+          <Button title='Download Portfolio' href={portfolioSlides} target='_blank' />
+        </div>
+      </Section>
     </div>
   </main>
 </PageLayout>

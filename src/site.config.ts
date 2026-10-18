@@ -3,11 +3,11 @@ import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } fro
 export const theme: ThemeUserConfig = {
   // [Basic]
   /** Title for your website. Will be used in metadata and as browser tab title. */
-  title: 'Abyan Raditya\'s portofolio',
+  title: 'Abyan Raditya\'s portfolio',
   /** Will be used in index page & copyright declaration */
   author: 'Abyan Raditya',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: 'Stay hungry, stay foolish',
+  description: 'Software engineer building backend systems that serve AI models in real-time, hardware-adjacent environments.',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.ico',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
@@ -49,8 +49,8 @@ export const theme: ThemeUserConfig = {
   header: {
     menu: [
       { title: 'Projects', link: '/projects' },
-      { title: 'Links', link: '/links' },
-      { title: 'About', link: '/about' }
+      { title: 'About', link: '/about' },
+      { title: 'Contact', link: '/#contact' }
     ]
   },
 
@@ -72,9 +72,8 @@ export const theme: ThemeUserConfig = {
     /** Optional details about the social media accounts for this site. */
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/Xiation' },
-      { icon: 'rss', label: 'RSS', href: '/rss.xml' },
-      { icon: 'link', label: 'LinkedIn', href: 'https://linkedin.com/in/YOUR_USERNAME' }, // TODO: no dedicated linkedin icon in theme, using generic 'link'
-      { icon: 'email', label: 'Email', href: 'mailto:abyanraditya.rkpash@gmail.com' } // TODO
+      { icon: 'link', label: 'LinkedIn', href: 'https://www.linkedin.com/in/abyanradit' }, // no dedicated linkedin icon in theme, using generic 'link'
+      { icon: 'email', label: 'Email', href: 'mailto:abyanradits.rkpash@gmail.com' }
     ]
   },
 
@@ -104,8 +103,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://astro-pure.js.org/' },
-      { name: 'Avatar', val: 'https://astro-pure.js.org/favicon/favicon.ico' }
+      { name: 'Link', val: 'https://xiation.github.io/' },
+      { name: 'Avatar', val: 'https://xiation.github.io/favicon/favicon.ico' }
     ],
     // Cache avatars in `public/avatars/` to improve user experience.
     cacheAvatar: false

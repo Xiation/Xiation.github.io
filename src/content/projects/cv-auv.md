@@ -7,7 +7,7 @@ status: in-progress
 links:
   - type: confidential
     href: '#'
-order: 6
+order: 7
 ---
 
 This project is currently under construction, or its details are confidential for now. Check

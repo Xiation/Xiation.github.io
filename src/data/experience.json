@@ -1,0 +1,46 @@
+[
+  {
+    "role": "Software Developer Intern",
+    "project": "Swarm UAV Project",
+    "org": "PT STECHOQ Robotika Indonesia",
+    "location": "Yogyakarta",
+    "type": "Internship",
+    "period": "Feb 2026 – Jun 2026",
+    "summary": "BIMA Research Grant project with DIKE UGM on mapping acceleration via swarm drone technology.",
+    "bullets": [
+      "Architected a modular FastAPI/SQLite backend with RESTful APIs for real-time operational telemetry and monitoring, cutting processing latency to 56 ms per frame and powering a live multi-display monitoring dashboard.",
+      "Deployed a reliable, low-latency communication protocol between field hardware and a central control station, achieving 20–40 ms data transmission latency.",
+      "Engineered a parallel data-processing pipeline handling 3 independent live data streams simultaneously without data loss."
+    ],
+    "note": "The project continues through October 2026 and I am still contributing to its development."
+  },
+  {
+    "role": "Software Developer Intern",
+    "project": "Tail-Sitter UAV Project",
+    "org": "PT STECHOQ Robotika Indonesia",
+    "location": "Yogyakarta",
+    "type": "Internship",
+    "period": "Jul 2025 – Dec 2025",
+    "summary": "BIMA Research Grant project with DIKE UGM developing a long-endurance land-mapping UAV.",
+    "bullets": [
+      "Established a TCP socket layer guaranteeing ordered, lossless data transfer between the UAV and Ground Control Station for visual data transmission at 50 ms latency.",
+      "Engineered a near-real-time orthomosaic generation pipeline using image stitching, processing frames at ±80 ms on CPU.",
+      "Structured a modular REST API backend using FastAPI to centralize operational data processing and reporting, spanning 20+ RESTful endpoints."
+    ]
+  },
+  {
+    "role": "Head Programmer",
+    "project": "Autonomous Underwater Vehicle",
+    "org": "SAUVC International Team, Elins Research Club, UGM",
+    "type": "Team lead",
+    "period": "May 2025 – May 2026",
+    "summary": "Software lead of a three-person team building an autonomous underwater vehicle for SAUVC, held in Sanya, China.",
+    "bullets": [
+      "Led the software team, managing Agile task planning and the development of the vehicle's software: computer vision, control system, mission planning, and a hardware bridge for sensor data acquisition.",
+      "Led the system architecture and delegated its parts across the team.",
+      "Developed the real-time underwater perception for mission object detection (gate, ball, bucket, pole).",
+      "Deployed the software on a Jetson Orin Nano and tuned the model quantization config for the target hardware to keep perception real time.",
+      "Used the perception output as visual feedback for the mission director and executor, so mission commands drive the vehicle from what it sees."
+    ]
+  }
+]
